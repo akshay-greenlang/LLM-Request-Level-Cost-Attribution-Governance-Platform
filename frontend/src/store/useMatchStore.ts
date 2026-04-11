@@ -1,13 +1,16 @@
 import { create } from 'zustand';
-import { TOTAL_BALLS, MAX_WICKETS } from '../utils/cricket';
+import type { WicketType } from '../engine/MatchSimulator';
 
 export type ShotType = 'defense' | 'drive' | 'pull' | 'cut' | 'loft' | 'sweep';
 export type DeliveryType = 'fast' | 'swing' | 'spin' | 'yorker' | 'bouncer' | 'slower';
 export type MatchPhase =
   | 'pre-match'
-  | 'toss'
+  | 'toss-flip'
+  | 'toss-result'
+  | 'toss-choice'
   | 'batting'
   | 'bowling'
+  | 'ball-animating'
   | 'ball-result'
   | 'over-break'
   | 'innings-break'
@@ -19,6 +22,7 @@ export interface BallEvent {
   ballNum: number;
   runs: number;
   isWicket: boolean;
+  wicketType?: WicketType;
   isExtra: boolean;
   extraType?: 'wide' | 'no_ball';
   shotType?: ShotType;
@@ -33,6 +37,8 @@ export interface InningsState {
   wickets: number;
   balls: number;
   extras: number;
+  fours: number;
+  sixes: number;
   events: BallEvent[];
   target?: number;
 }
@@ -47,17 +53,18 @@ interface MatchState {
   innings2: InningsState;
   phase: MatchPhase;
   tossWinner: string;
+  tossUserWon: boolean;
   lastBallResult: BallEvent | null;
   isUserTeamMatch: boolean;
+  freeHit: boolean;
 
   initMatch: (matchId: string, team1: string, team2: string, userTeam: string | null) => void;
-  setTossResult: (winner: string, choice: 'bat' | 'bowl') => void;
+  flipToss: (userTeam: string) => void;
+  setTossChoice: (choice: 'bat' | 'bowl', userTeam: string) => void;
   addBallEvent: (event: BallEvent) => void;
   setPhase: (phase: MatchPhase) => void;
   switchInnings: () => void;
   getCurrentInnings: () => InningsState;
-  isInningsOver: () => boolean;
-  isMatchOver: () => boolean;
   getWinner: () => string | null;
   reset: () => void;
 }
@@ -69,6 +76,8 @@ const emptyInnings = (batting: string, bowling: string, target?: number): Inning
   wickets: 0,
   balls: 0,
   extras: 0,
+  fours: 0,
+  sixes: 0,
   events: [],
   target,
 });
@@ -83,8 +92,10 @@ export const useMatchStore = create<MatchState>()((set, get) => ({
   innings2: emptyInnings('', ''),
   phase: 'pre-match',
   tossWinner: '',
+  tossUserWon: false,
   lastBallResult: null,
   isUserTeamMatch: false,
+  freeHit: false,
 
   initMatch: (matchId, team1, team2, userTeam) => {
     set({
@@ -94,24 +105,58 @@ export const useMatchStore = create<MatchState>()((set, get) => ({
       currentInnings: 1,
       innings1: emptyInnings(team1, team2),
       innings2: emptyInnings(team2, team1),
-      phase: 'toss',
+      phase: 'toss-flip',
       tossWinner: '',
+      tossUserWon: false,
       lastBallResult: null,
       isUserTeamMatch: userTeam !== null && (team1 === userTeam || team2 === userTeam),
+      freeHit: false,
     });
   },
 
-  setTossResult: (winner, choice) => {
+  flipToss: (userTeam) => {
     const { team1, team2 } = get();
-    const battingFirst = choice === 'bat' ? winner : (winner === team1 ? team2 : team1);
-    const bowlingFirst = battingFirst === team1 ? team2 : team1;
+    const opponent = userTeam === team1 ? team2 : team1;
+    // True 50/50 coin flip
+    const userWon = Math.random() < 0.5;
+    const winner = userWon ? userTeam : opponent;
 
     set({
       tossWinner: winner,
+      tossUserWon: userWon,
+      phase: userWon ? 'toss-choice' : 'toss-result',
+    });
+
+    // If opponent won, auto-decide after a delay (AI chooses based on strength)
+    if (!userWon) {
+      const opponentTeam = teamsByCode[opponent];
+      // AI prefers batting if batting strength > bowling strength
+      const aiBats = (opponentTeam?.battingStrength || 60) >= (opponentTeam?.bowlingStrength || 60);
+      const choice = aiBats ? 'bat' : 'bowl';
+      // We'll set this up in the component via setTimeout
+      const battingFirst = choice === 'bat' ? opponent : userTeam;
+      const bowlingFirst = battingFirst === team1 ? team2 : team1;
+      set({
+        innings1: emptyInnings(battingFirst, bowlingFirst),
+        innings2: emptyInnings(bowlingFirst, battingFirst),
+      });
+    }
+  },
+
+  setTossChoice: (choice, userTeam) => {
+    const { team1, team2, tossUserWon, tossWinner } = get();
+    const chooser = tossUserWon ? userTeam : tossWinner;
+    const other = chooser === team1 ? team2 : team1;
+    const battingFirst = choice === 'bat' ? chooser : other;
+    const bowlingFirst = battingFirst === team1 ? team2 : team1;
+
+    const isBattingFirst = battingFirst === userTeam;
+
+    set({
       innings1: emptyInnings(battingFirst, bowlingFirst),
       innings2: emptyInnings(bowlingFirst, battingFirst),
-      phase: 'batting',
-      userBatting: true,
+      phase: isBattingFirst ? 'batting' : 'bowling',
+      userBatting: isBattingFirst,
     });
   },
 
@@ -120,20 +165,38 @@ export const useMatchStore = create<MatchState>()((set, get) => ({
     const inningsKey = state.currentInnings === 1 ? 'innings1' : 'innings2';
     const innings = state[inningsKey];
 
+    // Free hit: can't be out (except run out) on a free hit
+    const isOnFreeHit = state.freeHit;
+    const actualWicket = event.isWicket && !isOnFreeHit;
+
     const isLegal = !event.isExtra || event.extraType === 'no_ball';
+    const extraRuns = event.isExtra ? 1 : 0;
+
     const updatedInnings: InningsState = {
       ...innings,
-      runs: innings.runs + event.runs + (event.isExtra ? 1 : 0),
-      wickets: innings.wickets + (event.isWicket ? 1 : 0),
+      runs: innings.runs + event.runs + extraRuns,
+      wickets: innings.wickets + (actualWicket ? 1 : 0),
       balls: innings.balls + (isLegal ? 1 : 0),
       extras: innings.extras + (event.isExtra ? 1 : 0),
-      events: [...innings.events, event],
+      fours: innings.fours + (event.runs === 4 ? 1 : 0),
+      sixes: innings.sixes + (event.runs === 6 ? 1 : 0),
+      events: [...innings.events, {
+        ...event,
+        isWicket: actualWicket,
+        commentary: isOnFreeHit && event.isWicket
+          ? 'FREE HIT! Cannot be out! ' + event.commentary
+          : event.commentary,
+      }],
     };
+
+    // Next ball is a free hit if this was a no ball
+    const nextFreeHit = event.extraType === 'no_ball';
 
     set({
       [inningsKey]: updatedInnings,
-      lastBallResult: event,
+      lastBallResult: { ...event, isWicket: actualWicket },
       phase: 'ball-result',
+      freeHit: nextFreeHit,
     });
   },
 
@@ -141,15 +204,15 @@ export const useMatchStore = create<MatchState>()((set, get) => ({
 
   switchInnings: () => {
     const { innings1 } = get();
+    // Determine who bats second
+    const secondBatter = innings1.bowlingTeam;
+    const secondBowler = innings1.battingTeam;
+
     set({
       currentInnings: 2,
-      innings2: emptyInnings(
-        innings1.bowlingTeam,
-        innings1.battingTeam,
-        innings1.runs + 1
-      ),
+      innings2: emptyInnings(secondBatter, secondBowler, innings1.runs + 1),
       phase: 'innings-break',
-      userBatting: false,
+      freeHit: false,
     });
   },
 
@@ -158,27 +221,11 @@ export const useMatchStore = create<MatchState>()((set, get) => ({
     return state.currentInnings === 1 ? state.innings1 : state.innings2;
   },
 
-  isInningsOver: () => {
-    const innings = get().getCurrentInnings();
-    return innings.balls >= TOTAL_BALLS || innings.wickets >= MAX_WICKETS;
-  },
-
-  isMatchOver: () => {
-    const { currentInnings, innings2 } = get();
-    if (currentInnings === 1) return false;
-    // Second innings: check if target chased or all out / overs done
-    if (innings2.runs >= (innings2.target || Infinity)) return true;
-    if (innings2.balls >= TOTAL_BALLS) return true;
-    if (innings2.wickets >= MAX_WICKETS) return true;
-    // Can also end if team1 score already surpassed
-    return false;
-  },
-
   getWinner: () => {
     const { innings1, innings2 } = get();
     if (innings2.runs > innings1.runs) return innings2.battingTeam;
     if (innings1.runs > innings2.runs) return innings1.battingTeam;
-    return null; // tie
+    return null;
   },
 
   reset: () =>
@@ -191,5 +238,9 @@ export const useMatchStore = create<MatchState>()((set, get) => ({
       innings1: emptyInnings('', ''),
       innings2: emptyInnings('', ''),
       lastBallResult: null,
+      freeHit: false,
     }),
 }));
+
+// Need teamsByCode for AI toss decision
+import { teamsByCode } from '../data/teams';
