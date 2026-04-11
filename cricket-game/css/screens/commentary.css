@@ -1,0 +1,174 @@
+/* ============================================================
+   Cricket Legends - Commentary Box
+   Bottom overlay with typewriter text and history
+   ============================================================ */
+
+/* ---- Commentary Container ---- */
+.commentary-box {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-hud);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg) var(--space-2xl);
+  background: linear-gradient(
+    0deg,
+    rgba(10, 10, 15, 0.92) 0%,
+    rgba(10, 10, 15, 0.75) 70%,
+    transparent 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
+  max-height: 200px;
+}
+
+/* Top edge glow */
+.commentary-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* ---- Current Commentary ---- */
+.commentary-current {
+  margin-bottom: var(--space-sm);
+}
+
+.commentary-text {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+/* Typewriter effect via JS: characters revealed one by one */
+.commentary-text.typing {
+  border-right: 2px solid var(--accent-gold);
+  animation: blink-caret 0.75s step-end infinite;
+}
+
+@keyframes blink-caret {
+  0%, 100% { border-right-color: var(--accent-gold); }
+  50% { border-right-color: transparent; }
+}
+
+/* Ball number prefix */
+.commentary-ball-label {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-gold);
+  background: rgba(255, 215, 0, 0.1);
+  padding: 2px 8px;
+  border-radius: var(--border-radius-xs);
+  margin-right: var(--space-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+
+/* Event highlight within commentary */
+.commentary-highlight {
+  color: var(--accent-gold);
+  font-weight: var(--font-weight-bold);
+}
+
+.commentary-highlight.four {
+  color: var(--accent-gold);
+}
+
+.commentary-highlight.six {
+  color: var(--accent-orange);
+}
+
+.commentary-highlight.wicket {
+  color: var(--accent-red);
+}
+
+/* ---- Commentary History ---- */
+.commentary-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  overflow-y: auto;
+  max-height: 100px;
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  mask-image: linear-gradient(to top, transparent 0%, black 20%, black 100%);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 20%, black 100%);
+}
+
+.commentary-history-item {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+  padding: var(--space-xs) 0;
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+}
+
+.commentary-history-item:first-child {
+  opacity: 0.8;
+}
+
+.commentary-history-item:hover {
+  opacity: 1;
+  color: var(--text-secondary);
+}
+
+.commentary-history-item .commentary-ball-label {
+  opacity: 0.5;
+  font-size: 9px;
+}
+
+/* ---- Commentary Toggle (Minimize) ---- */
+.commentary-toggle {
+  position: absolute;
+  top: -32px;
+  right: var(--space-2xl);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  background: rgba(10, 10, 15, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: none;
+  border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color var(--transition-fast);
+}
+
+.commentary-toggle:hover {
+  color: var(--text-secondary);
+}
+
+/* ---- Collapsed State ---- */
+.commentary-box.collapsed {
+  max-height: 50px;
+  padding-bottom: var(--space-sm);
+}
+
+.commentary-box.collapsed .commentary-history {
+  display: none;
+}
+
+.commentary-box.collapsed .commentary-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

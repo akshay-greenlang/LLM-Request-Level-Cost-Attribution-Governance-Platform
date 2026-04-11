@@ -1,0 +1,285 @@
+/* ============================================================
+   Cricket Legends - Batting Controls
+   Shot selection, timing arc, outcome display
+   ============================================================ */
+
+/* ---- Controls Container ---- */
+.batting-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-controls);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-2xl) var(--space-xl);
+  background: linear-gradient(
+    0deg,
+    rgba(10, 10, 15, 0.95) 0%,
+    rgba(10, 10, 15, 0.85) 60%,
+    transparent 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+/* ---- Shot Selection Grid ---- */
+.shot-selection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 600px;
+}
+
+.shot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--space-md) var(--space-sm);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.shot-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 100%
+  );
+  transition: left 0.4s ease;
+  pointer-events: none;
+}
+
+.shot-btn:hover::before {
+  left: 100%;
+}
+
+.shot-btn:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.shot-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.shot-btn .shot-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.shot-btn .shot-name {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Selected shot */
+.shot-btn.selected {
+  border-color: rgba(255, 215, 0, 0.5);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(255, 215, 0, 0.04) 100%);
+  box-shadow: var(--glow-gold);
+}
+
+.shot-btn.selected .shot-name {
+  color: var(--accent-gold);
+}
+
+.shot-btn.selected .shot-icon {
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4));
+}
+
+/* ---- Arc Container (Timing Mechanic) ---- */
+.arc-container {
+  width: 100%;
+  max-width: 500px;
+  height: 80px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-sm) 0;
+}
+
+.arc-container canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Cursor for the arc */
+.arc-cursor {
+  position: absolute;
+  width: 8px;
+  height: 40px;
+  background: var(--accent-green);
+  border-radius: var(--border-radius-full);
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.5);
+  animation: cursor-sweep-glow 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Sweet spot zone indicator */
+.arc-sweet-spot {
+  position: absolute;
+  height: 100%;
+  background: rgba(0, 255, 136, 0.06);
+  border-left: 2px solid rgba(0, 255, 136, 0.2);
+  border-right: 2px solid rgba(0, 255, 136, 0.2);
+  border-radius: var(--border-radius-xs);
+  pointer-events: none;
+}
+
+/* ---- Arc Instruction ---- */
+.arc-instruction {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-green);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-align: center;
+  animation: text-glow-pulse 1.5s ease-in-out infinite;
+}
+
+.arc-instruction .key-hint {
+  display: inline-block;
+  padding: 4px 14px;
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  border-radius: var(--border-radius-sm);
+  margin: 0 var(--space-xs);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-md);
+  animation: scale-pulse 1.5s ease-in-out infinite;
+}
+
+/* ---- Outcome Display ---- */
+.outcome-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: calc(var(--z-hud) + 5);
+  pointer-events: none;
+}
+
+.outcome-text {
+  font-family: var(--font-display);
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-black);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* FOUR outcome */
+.outcome-four .outcome-text {
+  color: var(--accent-gold);
+  animation: four-celebration 1.2s ease-out forwards;
+  text-shadow:
+    0 0 30px rgba(255, 215, 0, 0.6),
+    0 0 60px rgba(255, 215, 0, 0.3);
+}
+
+/* SIX outcome */
+.outcome-six .outcome-text {
+  color: var(--accent-orange);
+  animation: six-celebration 1.4s ease-out forwards;
+  text-shadow:
+    0 0 40px rgba(255, 149, 0, 0.8),
+    0 0 80px rgba(255, 100, 0, 0.4),
+    0 0 120px rgba(255, 45, 0, 0.2);
+}
+
+/* WICKET outcome */
+.outcome-wicket .outcome-text {
+  color: var(--accent-red);
+  animation: four-celebration 1s ease-out forwards;
+  text-shadow:
+    0 0 30px rgba(255, 45, 85, 0.6),
+    0 0 60px rgba(255, 45, 85, 0.3);
+}
+
+.outcome-wicket {
+  animation: wicket-shake 0.6s ease-out;
+}
+
+/* DOT ball */
+.outcome-dot .outcome-text {
+  color: var(--text-muted);
+  font-size: var(--font-size-2xl);
+  opacity: 0;
+  animation: fade-in 0.3s ease forwards;
+}
+
+/* Single/Double/Triple */
+.outcome-runs .outcome-text {
+  color: var(--text-secondary);
+  font-size: var(--font-size-3xl);
+  opacity: 0;
+  animation: score-increment 0.6s ease-out forwards;
+}
+
+/* Wide / No Ball */
+.outcome-extra .outcome-text {
+  color: var(--accent-purple);
+  font-size: var(--font-size-2xl);
+  opacity: 0;
+  animation: slide-up 0.4s ease forwards;
+}
+
+/* ---- Timing Feedback ---- */
+.timing-feedback {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--border-radius-full);
+  animation: fade-in 0.2s ease forwards;
+}
+
+.timing-feedback.perfect {
+  color: var(--accent-gold);
+  background: rgba(255, 215, 0, 0.1);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.timing-feedback.good {
+  color: var(--accent-green);
+  background: rgba(0, 255, 136, 0.1);
+}
+
+.timing-feedback.okay {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.timing-feedback.mistimed {
+  color: var(--accent-red);
+  background: rgba(255, 45, 85, 0.1);
+}

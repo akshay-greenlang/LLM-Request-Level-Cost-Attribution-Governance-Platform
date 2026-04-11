@@ -1,0 +1,364 @@
+/* ============================================================
+   Cricket Legends - Match Summary / Scorecard Screen
+   Full scorecard, result banner, Man of the Match
+   ============================================================ */
+
+.summary-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: var(--gradient-dark);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ---- Header / Result Banner ---- */
+.summary-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
+  text-align: center;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Ambient glow behind header */
+.summary-header::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 250px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 215, 0, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.summary-header.win::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 215, 0, 0.12) 0%,
+    transparent 70%
+  );
+}
+
+.summary-header.lose::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 45, 85, 0.08) 0%,
+    transparent 70%
+  );
+}
+
+.summary-result-label {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-black);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-sm);
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.summary-result-label.win {
+  color: var(--accent-gold);
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+}
+
+.summary-result-label.lose {
+  color: var(--accent-red);
+  text-shadow: 0 0 30px rgba(255, 45, 85, 0.3);
+}
+
+.summary-result-label.draw,
+.summary-result-label.tie {
+  color: var(--text-secondary);
+}
+
+.summary-result-detail {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+/* Final scores */
+.summary-scores {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+  margin-top: var(--space-lg);
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.summary-team-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.summary-team-score .team-flag {
+  font-size: 2.5rem;
+}
+
+.summary-team-score .team-name {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.summary-team-score .score-display {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-black);
+  color: var(--text-primary);
+}
+
+.summary-team-score .overs-display {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.summary-vs {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  color: var(--text-muted);
+}
+
+/* ---- Scorecard Body ---- */
+.summary-body {
+  flex: 1;
+  padding: 0 var(--space-2xl) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ---- Innings Tab Selector ---- */
+.innings-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.innings-tab {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all var(--transition-fast);
+}
+
+.innings-tab:hover {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.innings-tab.active {
+  color: var(--accent-gold);
+  background: rgba(255, 215, 0, 0.08);
+  border-color: rgba(255, 215, 0, 0.25);
+}
+
+/* ---- Scorecard Table ---- */
+.scorecard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.scorecard-table th {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.scorecard-table th:last-child {
+  text-align: right;
+}
+
+.scorecard-table td {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  vertical-align: middle;
+}
+
+.scorecard-table td:last-child {
+  text-align: right;
+}
+
+.scorecard-table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.scorecard-table tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Player name column */
+.scorecard-table .player-col {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  min-width: 160px;
+}
+
+.scorecard-table .dismissal-col {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  max-width: 200px;
+}
+
+/* Highlight high scores */
+.scorecard-table .runs-col.highlight {
+  color: var(--accent-gold);
+  font-weight: var(--font-weight-bold);
+}
+
+.scorecard-table .wickets-col.highlight {
+  color: var(--accent-green);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Totals row */
+.scorecard-table .totals-row {
+  background: rgba(255, 255, 255, 0.04);
+  border-top: 1px solid var(--glass-border);
+}
+
+.scorecard-table .totals-row td {
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  border-bottom: none;
+}
+
+/* ---- Batting Card Summary ---- */
+.batting-card,
+.bowling-card {
+  background: var(--gradient-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-lg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.batting-card .card-title,
+.bowling-card .card-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* ---- Man of the Match ---- */
+.mom-award {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.08) 0%,
+    rgba(255, 215, 0, 0.02) 100%
+  );
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  border-radius: var(--border-radius-lg);
+  position: relative;
+  overflow: hidden;
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Shimmer across the card */
+.mom-award::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -200%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 215, 0, 0.05) 25%,
+    rgba(255, 215, 0, 0.1) 50%,
+    rgba(255, 215, 0, 0.05) 75%,
+    transparent 100%
+  );
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+.mom-award .mom-trophy {
+  font-size: 3rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.4));
+}
+
+.mom-award .mom-info {
+  flex: 1;
+}
+
+.mom-award .mom-label {
+  font-size: var(--font-size-xs);
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-xs);
+}
+
+.mom-award .mom-name {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mom-award .mom-performance {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-xs);
+}
+
+/* ---- Summary Actions ---- */
+.summary-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+  flex-shrink: 0;
+}

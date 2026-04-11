@@ -1,0 +1,234 @@
+/* ============================================================
+   Cricket Legends - Match Configuration Screen
+   Format, pitch, weather, toss selection
+   ============================================================ */
+
+.config-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: var(--gradient-dark);
+  overflow-y: auto;
+  padding: var(--space-2xl) var(--space-3xl);
+}
+
+/* ---- Header ---- */
+.config-header {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2xl);
+  flex-shrink: 0;
+}
+
+.config-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---- Section Groups ---- */
+.config-body {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.config-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.config-section:nth-child(1) { animation-delay: 0ms; }
+.config-section:nth-child(2) { animation-delay: 100ms; }
+.config-section:nth-child(3) { animation-delay: 200ms; }
+.config-section:nth-child(4) { animation-delay: 300ms; }
+
+.config-section-label {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ---- Config Options (Selectable Cards) ---- */
+.config-options {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.config-option {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background: var(--gradient-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.config-option::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+}
+
+.config-option:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.config-option.selected {
+  border-color: rgba(255, 215, 0, 0.5);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0.03) 100%);
+  box-shadow: var(--glow-gold);
+}
+
+.config-option.selected::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.config-option-icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-xs);
+}
+
+.config-option-title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.config-option-desc {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  line-height: var(--line-height-normal);
+}
+
+/* ---- Toss Section ---- */
+.toss-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-2xl) 0;
+}
+
+.toss-coin {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 215, 0, 0.2) 0%,
+    rgba(255, 170, 0, 0.1) 50%,
+    rgba(255, 215, 0, 0.2) 100%
+  );
+  border: 2px solid rgba(255, 215, 0, 0.4);
+  box-shadow: var(--glow-gold),
+              inset 0 0 30px rgba(255, 215, 0, 0.1);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  perspective: 800px;
+}
+
+.toss-coin:hover {
+  transform: scale(1.05);
+  box-shadow: var(--glow-gold-strong),
+              inset 0 0 30px rgba(255, 215, 0, 0.15);
+}
+
+.toss-coin.flipping {
+  animation: coin-spin 1.5s cubic-bezier(0.25, 0, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+.toss-instruction {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  animation: scale-pulse 2s ease-in-out infinite;
+}
+
+.toss-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toss-result-text {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.toss-choice-options {
+  display: flex;
+  gap: var(--space-md);
+}
+
+/* ---- Config Footer / Actions ---- */
+.config-actions {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--space-xl);
+  margin-top: var(--space-lg);
+  border-top: 1px solid var(--glass-border);
+}

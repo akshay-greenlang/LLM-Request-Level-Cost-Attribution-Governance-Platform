@@ -1,0 +1,414 @@
+/* ============================================================
+   Cricket Legends - Tournament Screen
+   Bracket visualization, group tables, standings
+   ============================================================ */
+
+.tournament-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: var(--gradient-dark);
+  overflow: hidden;
+}
+
+/* ---- Header ---- */
+.tournament-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-2xl);
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tournament-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tournament-format-badge {
+  font-size: var(--font-size-xs);
+  color: var(--accent-gold);
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: var(--border-radius-full);
+  padding: 4px 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---- Tournament Body ---- */
+.tournament-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-xl) var(--space-2xl);
+}
+
+/* ============================================================
+   Bracket Visualization
+   ============================================================ */
+.bracket-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  min-width: max-content;
+  padding: var(--space-lg) 0;
+}
+
+/* ---- Bracket Round (Column) ---- */
+.bracket-round {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  align-items: center;
+  min-width: 220px;
+}
+
+.bracket-round-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-md);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---- Bracket Match Card ---- */
+.bracket-match {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  background: var(--gradient-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.bracket-match:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.bracket-match.current {
+  border-color: rgba(0, 255, 136, 0.3);
+  box-shadow: var(--glow-green);
+  animation: pulse-glow-green 2.5s ease-in-out infinite;
+}
+
+.bracket-match.completed {
+  opacity: 0.7;
+}
+
+.bracket-match.completed:hover {
+  opacity: 1;
+}
+
+/* Team row within bracket */
+.bracket-team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background var(--transition-fast);
+}
+
+.bracket-team:last-child {
+  border-bottom: none;
+}
+
+.bracket-team .team-flag {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.bracket-team .team-name {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bracket-team .team-score {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-secondary);
+}
+
+.bracket-team.tbd {
+  opacity: 0.4;
+}
+
+.bracket-team.tbd .team-name {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Winner highlight */
+.bracket-winner .bracket-team.winner,
+.bracket-team.winner {
+  background: rgba(255, 215, 0, 0.06);
+}
+
+.bracket-team.winner .team-name {
+  color: var(--accent-gold);
+  font-weight: var(--font-weight-bold);
+}
+
+.bracket-team.winner .team-score {
+  color: var(--accent-gold);
+}
+
+.bracket-team.loser {
+  opacity: 0.5;
+}
+
+/* ---- Connecting Lines ---- */
+.bracket-line {
+  position: relative;
+  width: var(--space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bracket-line::before {
+  content: '';
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bracket-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bracket-line-top,
+.bracket-line-bottom {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bracket-line-top {
+  top: 25%;
+}
+
+.bracket-line-bottom {
+  bottom: 25%;
+}
+
+.bracket-line-vertical {
+  position: absolute;
+  right: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Champion Trophy Display ---- */
+.bracket-champion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bracket-champion .trophy-icon {
+  font-size: 4rem;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+  animation: float 3s ease-in-out infinite;
+}
+
+.bracket-champion .champion-name {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.bracket-champion .champion-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* ============================================================
+   Group Table / Points Table
+   ============================================================ */
+.group-tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: var(--space-xl);
+}
+
+.group-table {
+  background: var(--gradient-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.group-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.group-table-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---- Points Table ---- */
+.points-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.points-table th {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.points-table th:first-child {
+  text-align: left;
+  padding-left: var(--space-lg);
+}
+
+.points-table td {
+  padding: var(--space-sm) var(--space-md);
+  text-align: center;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background var(--transition-fast);
+}
+
+.points-table td:first-child {
+  text-align: left;
+  padding-left: var(--space-lg);
+}
+
+.points-table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.points-table tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Qualified rows (top of table) */
+.points-table tr.qualified {
+  background: rgba(0, 255, 136, 0.03);
+}
+
+.points-table tr.qualified td:first-child {
+  border-left: 3px solid var(--accent-green);
+  padding-left: calc(var(--space-lg) - 3px);
+}
+
+/* Eliminated rows */
+.points-table tr.eliminated {
+  opacity: 0.5;
+}
+
+/* Team name cell */
+.points-table .team-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.points-table .team-cell .team-flag {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.points-table .team-cell .team-name {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+/* Points column highlight */
+.points-table .points-col {
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-gold);
+}
+
+/* NRR column */
+.points-table .nrr-col.positive {
+  color: var(--accent-green);
+}
+
+.points-table .nrr-col.negative {
+  color: var(--accent-red);
+}
+
+/* W/L columns */
+.points-table .win-col {
+  color: var(--accent-green);
+  font-weight: var(--font-weight-semibold);
+}
+
+.points-table .loss-col {
+  color: var(--accent-red);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---- Tournament Footer ---- */
+.tournament-footer {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-md) var(--space-2xl) var(--space-xl);
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}

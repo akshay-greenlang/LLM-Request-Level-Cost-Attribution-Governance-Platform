@@ -1,0 +1,230 @@
+/* ============================================================
+   Cricket Legends - Playing XI Screen
+   Side-by-side team lineup display
+   ============================================================ */
+
+.playing-xi-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: var(--gradient-dark);
+  overflow: hidden;
+}
+
+/* ---- Header ---- */
+.playing-xi-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg) var(--space-2xl);
+  flex-shrink: 0;
+}
+
+.playing-xi-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* ---- Body: Two Columns ---- */
+.playing-xi-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--space-2xl) var(--space-xl);
+  gap: var(--space-xl);
+}
+
+/* ---- XI Column ---- */
+.xi-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  overflow-y: auto;
+  background: var(--gradient-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-md);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---- XI Header (Team banner) ---- */
+.xi-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--space-sm);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.xi-header .xi-flag {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.xi-header .xi-team-name {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex: 1;
+}
+
+.xi-header .xi-tag {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius-full);
+}
+
+/* ---- XI Player Row ---- */
+.xi-player {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--border-radius-sm);
+  transition: background var(--transition-fast);
+  animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.xi-player:nth-child(2)  { animation-delay: 40ms; }
+.xi-player:nth-child(3)  { animation-delay: 80ms; }
+.xi-player:nth-child(4)  { animation-delay: 120ms; }
+.xi-player:nth-child(5)  { animation-delay: 160ms; }
+.xi-player:nth-child(6)  { animation-delay: 200ms; }
+.xi-player:nth-child(7)  { animation-delay: 240ms; }
+.xi-player:nth-child(8)  { animation-delay: 280ms; }
+.xi-player:nth-child(9)  { animation-delay: 320ms; }
+.xi-player:nth-child(10) { animation-delay: 360ms; }
+.xi-player:nth-child(11) { animation-delay: 400ms; }
+.xi-player:nth-child(12) { animation-delay: 440ms; }
+
+.xi-player:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.xi-player .player-number {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--border-radius-full);
+  flex-shrink: 0;
+}
+
+.xi-player .player-name {
+  flex: 1;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xi-player.captain .player-name::after {
+  content: ' (c)';
+  font-size: var(--font-size-xs);
+  color: var(--accent-gold);
+  font-weight: var(--font-weight-bold);
+}
+
+.xi-player.keeper .player-name::after {
+  content: ' (wk)';
+  font-size: var(--font-size-xs);
+  color: var(--accent-green);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---- Role Badge ---- */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: var(--border-radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.role-badge.batsman {
+  color: var(--accent-blue);
+  background: rgba(10, 132, 255, 0.12);
+  border: 1px solid rgba(10, 132, 255, 0.25);
+}
+
+.role-badge.bowler {
+  color: var(--accent-red);
+  background: rgba(255, 45, 85, 0.12);
+  border: 1px solid rgba(255, 45, 85, 0.25);
+}
+
+.role-badge.allrounder {
+  color: var(--accent-purple);
+  background: rgba(191, 90, 242, 0.12);
+  border: 1px solid rgba(191, 90, 242, 0.25);
+}
+
+.role-badge.keeper {
+  color: var(--accent-green);
+  background: rgba(0, 255, 136, 0.12);
+  border: 1px solid rgba(0, 255, 136, 0.25);
+}
+
+/* ---- Divider between teams (center VS) ---- */
+.xi-vs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 60px;
+}
+
+.xi-vs-text {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-black);
+  color: var(--accent-gold);
+  text-shadow: 0 0 16px rgba(255, 215, 0, 0.3);
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  letter-spacing: 0.1em;
+}
+
+/* ---- Footer Actions ---- */
+.playing-xi-footer {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-md) var(--space-2xl) var(--space-xl);
+  flex-shrink: 0;
+}
