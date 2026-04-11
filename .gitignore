@@ -75,6 +75,7 @@ htmlcov/
 
 # Data
 data/
+!cricket-game/js/data/
 *.csv
 *.parquet
 
