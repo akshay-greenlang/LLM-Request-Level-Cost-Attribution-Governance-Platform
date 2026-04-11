@@ -1,0 +1,194 @@
+/* ============================================================
+   Cricket Legends - Stadium Selection Screen
+   Grid of stadium cards with preview panel
+   ============================================================ */
+
+.stadium-select-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: var(--gradient-dark);
+  overflow: hidden;
+}
+
+/* ---- Header ---- */
+.stadium-select-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-2xl);
+  flex-shrink: 0;
+}
+
+.stadium-select-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---- Body Layout ---- */
+.stadium-select-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--space-2xl) var(--space-2xl);
+  gap: var(--space-2xl);
+}
+
+/* ---- Stadium Grid ---- */
+.stadium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  flex: 1;
+  overflow-y: auto;
+  padding-right: var(--space-sm);
+  align-content: start;
+}
+
+.stadium-grid .stadium-card {
+  animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stadium-grid .stadium-card:nth-child(1) { animation-delay: 0ms; }
+.stadium-grid .stadium-card:nth-child(2) { animation-delay: 60ms; }
+.stadium-grid .stadium-card:nth-child(3) { animation-delay: 120ms; }
+.stadium-grid .stadium-card:nth-child(4) { animation-delay: 180ms; }
+.stadium-grid .stadium-card:nth-child(5) { animation-delay: 240ms; }
+.stadium-grid .stadium-card:nth-child(6) { animation-delay: 300ms; }
+.stadium-grid .stadium-card:nth-child(7) { animation-delay: 360ms; }
+.stadium-grid .stadium-card:nth-child(8) { animation-delay: 420ms; }
+.stadium-grid .stadium-card:nth-child(9) { animation-delay: 480ms; }
+
+/* Day sky gradient */
+.stadium-card.sky-day .stadium-gradient {
+  background: linear-gradient(180deg, #4a90d9 0%, #87ceeb 40%, #2d7a3d 70%, #3d6b3d 100%);
+}
+
+/* Night sky gradient */
+.stadium-card.sky-night .stadium-gradient {
+  background: linear-gradient(180deg, #0a0a2e 0%, #1a1a4e 30%, #2d5a3d 70%, #3d6b3d 100%);
+}
+
+/* Overcast sky gradient */
+.stadium-card.sky-overcast .stadium-gradient {
+  background: linear-gradient(180deg, #5a5a6e 0%, #8a8a9e 40%, #2d5a3d 70%, #3d6b3d 100%);
+}
+
+/* Sunset sky gradient */
+.stadium-card.sky-sunset .stadium-gradient {
+  background: linear-gradient(180deg, #ff6b35 0%, #ffa07a 30%, #2d5a3d 70%, #3d6b3d 100%);
+}
+
+/* ---- Stadium Preview (Right Panel) ---- */
+.stadium-preview {
+  width: 380px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  background: var(--gradient-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.stadium-preview-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: var(--font-size-md);
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.stadium-preview-image {
+  width: 100%;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stadium-preview-image .stadium-gradient {
+  width: 100%;
+  height: 100%;
+}
+
+.stadium-preview-image::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to top, rgba(18, 18, 30, 0.95), transparent);
+  pointer-events: none;
+}
+
+.stadium-preview-info {
+  padding: 0 var(--space-xl) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.stadium-preview-name {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stadium-preview-city {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  margin-top: calc(var(--space-xs) * -1);
+}
+
+.stadium-preview-capacity {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.stadium-preview-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Pitch characteristics */
+.stadium-detail-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stadium-detail-item .detail-icon {
+  font-size: var(--font-size-md);
+}
+
+/* ---- Stadium Actions ---- */
+.stadium-actions {
+  padding: 0 var(--space-xl) var(--space-xl);
+}

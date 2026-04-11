@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Cricket Legends - The Ultimate Cricket Experience</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/modals.css">
+  <link rel="stylesheet" href="css/components/transitions.css">
+  <link rel="stylesheet" href="css/screens/splash.css">
+  <link rel="stylesheet" href="css/screens/main-menu.css">
+  <link rel="stylesheet" href="css/screens/team-select.css">
+  <link rel="stylesheet" href="css/screens/stadium-select.css">
+  <link rel="stylesheet" href="css/screens/match-config.css">
+  <link rel="stylesheet" href="css/screens/playing-xi.css">
+  <link rel="stylesheet" href="css/screens/match-hud.css">
+  <link rel="stylesheet" href="css/screens/batting-controls.css">
+  <link rel="stylesheet" href="css/screens/commentary.css">
+  <link rel="stylesheet" href="css/screens/match-summary.css">
+  <link rel="stylesheet" href="css/screens/tournament.css">
+
+  <style>
+    /* Critical inline styles for instant render */
+    body { background: #0a0a0f; margin: 0; overflow: hidden; }
+    #app { width: 100vw; height: 100vh; position: relative; }
+    .preload-msg {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      color: #ffd700; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 2rem;
+      letter-spacing: 4px; opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="screen-container"></div>
+    <canvas id="game-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
+    <div id="hud-overlay"></div>
+    <div id="modal-overlay"></div>
+    <div class="preload-msg">LOADING...</div>
+  </div>
+
+  <!-- Core -->
+  <script src="js/core/event-bus.js"></script>
+  <script src="js/core/game-state.js"></script>
+  <script src="js/core/screen-manager.js"></script>
+  <script src="js/core/audio-manager.js"></script>
+  <script src="js/core/storage-manager.js"></script>
+
+  <!-- Data -->
+  <script src="js/data/teams.js"></script>
+  <script src="js/data/players.js"></script>
+  <script src="js/data/stadiums.js"></script>
+  <script src="js/data/pitch-types.js"></script>
+  <script src="js/data/weather-types.js"></script>
+  <script src="js/data/commentary-bank.js"></script>
+  <script src="js/data/tournament-formats.js"></script>
+
+  <!-- Engine -->
+  <script src="js/engine/probability-engine.js"></script>
+  <script src="js/engine/batting-mechanic.js"></script>
+  <script src="js/engine/bowling-ai.js"></script>
+  <script src="js/engine/match-engine.js"></script>
+  <script src="js/engine/pitch-effects.js"></script>
+  <script src="js/engine/weather-effects.js"></script>
+  <script src="js/engine/dls-calculator.js"></script>
+  <script src="js/engine/fatigue-system.js"></script>
+  <script src="js/engine/commentary-engine.js"></script>
+
+  <!-- Renderers -->
+  <script src="js/renderers/field-renderer.js"></script>
+  <script src="js/renderers/player-renderer.js"></script>
+  <script src="js/renderers/ball-renderer.js"></script>
+  <script src="js/renderers/particle-renderer.js"></script>
+  <script src="js/renderers/wagon-wheel-renderer.js"></script>
+  <script src="js/renderers/stadium-bg-renderer.js"></script>
+
+  <!-- UI Components -->
+  <script src="js/ui/scoreboard.js"></script>
+  <script src="js/ui/over-tracker.js"></script>
+  <script src="js/ui/run-rate-display.js"></script>
+  <script src="js/ui/partnership-display.js"></script>
+  <script src="js/ui/bowler-figures.js"></script>
+  <script src="js/ui/mini-scorecard.js"></script>
+
+  <!-- Screens -->
+  <script src="js/screens/splash-screen.js"></script>
+  <script src="js/screens/main-menu-screen.js"></script>
+  <script src="js/screens/team-select-screen.js"></script>
+  <script src="js/screens/stadium-select-screen.js"></script>
+  <script src="js/screens/match-config-screen.js"></script>
+  <script src="js/screens/playing-xi-screen.js"></script>
+  <script src="js/screens/match-screen.js"></script>
+  <script src="js/screens/innings-break-screen.js"></script>
+  <script src="js/screens/match-summary-screen.js"></script>
+  <script src="js/screens/tournament-screen.js"></script>
+
+  <!-- App Bootstrap -->
+  <script src="js/app.js"></script>
+</body>
+</html>

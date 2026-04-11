@@ -1,0 +1,84 @@
+/* ============================================================
+   Cricket Legends - Screen Transition Classes
+   Applied dynamically when switching between game screens
+   ============================================================ */
+
+/* ---- Slide Transitions ---- */
+.screen-enter {
+  animation: screen-slide-in-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.screen-exit {
+  animation: screen-slide-out-left 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+/* ---- Fade Transitions ---- */
+.screen-enter-fade {
+  animation: screen-fade-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.screen-exit-fade {
+  animation: screen-fade-out 0.3s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+/* ---- Slide Up (used for modals / overlays) ---- */
+.screen-enter-up {
+  animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---- Staggered Children ---- */
+.stagger-children > * {
+  opacity: 0;
+  animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-children > *:nth-child(1)  { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2)  { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3)  { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4)  { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5)  { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6)  { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7)  { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8)  { animation-delay: 420ms; }
+.stagger-children > *:nth-child(9)  { animation-delay: 480ms; }
+.stagger-children > *:nth-child(10) { animation-delay: 540ms; }
+.stagger-children > *:nth-child(11) { animation-delay: 600ms; }
+.stagger-children > *:nth-child(12) { animation-delay: 660ms; }
+
+/* ---- Fill Modes ---- */
+.anim-fill-forwards {
+  animation-fill-mode: forwards;
+}
+
+.anim-fill-both {
+  animation-fill-mode: both;
+}
+
+/* ---- Transition Utility Classes ---- */
+.transition-all {
+  transition: all var(--transition-normal);
+}
+
+.transition-fast {
+  transition: all var(--transition-fast);
+}
+
+.transition-slow {
+  transition: all var(--transition-slow);
+}
+
+/* ---- Delay Utilities ---- */
+.delay-100 { animation-delay: 100ms; transition-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; transition-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; transition-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; transition-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; transition-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; transition-delay: 600ms; }
+.delay-800 { animation-delay: 800ms; transition-delay: 800ms; }
+.delay-1000 { animation-delay: 1000ms; transition-delay: 1000ms; }
+
+/* ---- Duration Utilities ---- */
+.duration-fast { animation-duration: 150ms; }
+.duration-normal { animation-duration: 300ms; }
+.duration-slow { animation-duration: 600ms; }
+.duration-slower { animation-duration: 1000ms; }

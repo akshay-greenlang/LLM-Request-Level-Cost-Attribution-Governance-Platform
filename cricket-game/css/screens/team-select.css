@@ -1,0 +1,253 @@
+/* ============================================================
+   Cricket Legends - Team Selection Screen
+   Two-column layout: team grid + preview panel
+   ============================================================ */
+
+.team-select-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: var(--gradient-dark);
+  overflow: hidden;
+}
+
+/* ---- Header ---- */
+.team-select-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-2xl);
+  flex-shrink: 0;
+}
+
+.team-select-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.team-select-step {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ---- Main Layout ---- */
+.team-select-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--space-2xl) var(--space-2xl);
+  gap: var(--space-2xl);
+}
+
+/* ---- Team Grid ---- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  flex: 1;
+  overflow-y: auto;
+  padding-right: var(--space-sm);
+  align-content: start;
+}
+
+.team-grid .team-card {
+  min-height: 150px;
+  animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.team-grid .team-card:nth-child(1)  { animation-delay: 0ms; }
+.team-grid .team-card:nth-child(2)  { animation-delay: 40ms; }
+.team-grid .team-card:nth-child(3)  { animation-delay: 80ms; }
+.team-grid .team-card:nth-child(4)  { animation-delay: 120ms; }
+.team-grid .team-card:nth-child(5)  { animation-delay: 160ms; }
+.team-grid .team-card:nth-child(6)  { animation-delay: 200ms; }
+.team-grid .team-card:nth-child(7)  { animation-delay: 240ms; }
+.team-grid .team-card:nth-child(8)  { animation-delay: 280ms; }
+.team-grid .team-card:nth-child(9)  { animation-delay: 320ms; }
+.team-grid .team-card:nth-child(10) { animation-delay: 360ms; }
+.team-grid .team-card:nth-child(11) { animation-delay: 400ms; }
+.team-grid .team-card:nth-child(12) { animation-delay: 440ms; }
+
+/* ---- Team Preview Panel ---- */
+.team-preview {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  background: var(--gradient-glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-xl);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow-y: auto;
+}
+
+.team-preview-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: var(--font-size-md);
+  text-align: center;
+}
+
+.team-preview .team-flag-large {
+  font-size: 4rem;
+  text-align: center;
+  line-height: 1;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.team-preview .team-name {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+/* ---- Team Stats Bars ---- */
+.team-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.team-stat-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.team-stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.team-stat-bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.team-stat-fill {
+  height: 100%;
+  border-radius: var(--border-radius-full);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.team-stat-fill.batting  { background: var(--gradient-blue); }
+.team-stat-fill.bowling  { background: var(--gradient-red); }
+.team-stat-fill.fielding { background: var(--gradient-green); }
+.team-stat-fill.overall  { background: var(--gradient-gold); }
+
+.team-stat-value {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ---- Team Players List ---- */
+.team-players {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.team-players-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-xs);
+}
+
+.team-players .player-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  transition: background var(--transition-fast);
+}
+
+.team-players .player-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.team-players .player-number {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  width: 20px;
+  text-align: center;
+}
+
+.team-players .player-item-name {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+/* ---- VS Display ---- */
+.vs-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  padding: var(--space-xl) 0;
+}
+
+.vs-display .vs-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.vs-display .vs-flag {
+  font-size: 3rem;
+}
+
+.vs-display .vs-team-name {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.vs-display .vs-divider {
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-black);
+  color: var(--accent-gold);
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  animation: scale-pulse 2s ease-in-out infinite;
+}

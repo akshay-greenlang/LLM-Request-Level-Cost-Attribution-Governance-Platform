@@ -1,0 +1,178 @@
+/* ============================================================
+   Cricket Legends - Splash Screen
+   Cinematic intro with logo reveal and loading animation
+   ============================================================ */
+
+.splash-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    rgba(26, 26, 46, 0.8) 0%,
+    var(--bg-primary) 70%
+  );
+  overflow: hidden;
+}
+
+/* Ambient top glow */
+.splash-screen::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 215, 0, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Subtle vignette */
+.splash-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+  pointer-events: none;
+}
+
+/* ---- Particles Container ---- */
+.splash-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.splash-particles .particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(255, 215, 0, 0.3);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+}
+
+.splash-particles .particle:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.15);
+  animation-duration: 8s;
+}
+
+.splash-particles .particle:nth-child(1)  { left: 10%; top: 20%; animation-delay: 0s; }
+.splash-particles .particle:nth-child(2)  { left: 25%; top: 60%; animation-delay: 1.2s; }
+.splash-particles .particle:nth-child(3)  { left: 40%; top: 35%; animation-delay: 0.6s; }
+.splash-particles .particle:nth-child(4)  { left: 55%; top: 75%; animation-delay: 2.1s; }
+.splash-particles .particle:nth-child(5)  { left: 70%; top: 15%; animation-delay: 0.9s; }
+.splash-particles .particle:nth-child(6)  { left: 85%; top: 50%; animation-delay: 1.8s; }
+.splash-particles .particle:nth-child(7)  { left: 15%; top: 80%; animation-delay: 3.0s; }
+.splash-particles .particle:nth-child(8)  { left: 60%; top: 45%; animation-delay: 2.5s; }
+.splash-particles .particle:nth-child(9)  { left: 90%; top: 30%; animation-delay: 1.5s; }
+.splash-particles .particle:nth-child(10) { left: 35%; top: 90%; animation-delay: 0.3s; }
+
+/* ---- Title ---- */
+.splash-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.splash-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-black);
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  line-height: var(--line-height-tight);
+  text-align: center;
+  animation: title-reveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  text-shadow:
+    0 0 20px rgba(255, 215, 0, 0.4),
+    0 0 60px rgba(255, 215, 0, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(
+    180deg,
+    #ffd700 0%,
+    #ffaa00 40%,
+    #ffd700 80%,
+    #ffe44d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.3));
+}
+
+.splash-subtitle {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  opacity: 0;
+  animation: fade-in 0.8s ease 1.4s forwards;
+}
+
+/* ---- Loading Dots ---- */
+.splash-loading {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+  opacity: 0;
+  animation: fade-in 0.5s ease 2s forwards;
+}
+
+.splash-loading .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  animation: dot-bounce 1.4s ease-in-out infinite;
+}
+
+.splash-loading .dot:nth-child(1) { animation-delay: 0ms; }
+.splash-loading .dot:nth-child(2) { animation-delay: 160ms; }
+.splash-loading .dot:nth-child(3) { animation-delay: 320ms; }
+
+.splash-loading-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-left: var(--space-sm);
+}
+
+/* ---- Version / Branding ---- */
+.splash-version {
+  position: absolute;
+  bottom: 30px;
+  right: 40px;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  opacity: 0;
+  animation: fade-in 0.5s ease 2.5s forwards;
+  z-index: 1;
+  letter-spacing: 0.1em;
+}

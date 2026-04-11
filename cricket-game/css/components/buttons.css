@@ -1,0 +1,222 @@
+/* ============================================================
+   Cricket Legends - Button Components
+   Premium glass-morphism buttons with EA Sports feel
+   ============================================================ */
+
+/* ---- Base Button ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 12px 28px;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-fast),
+              background var(--transition-fast),
+              border-color var(--transition-fast),
+              box-shadow var(--transition-normal);
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Shimmer overlay on hover */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  transform: scale(1.03);
+  background: var(--bg-card-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+  transform: scale(0.98);
+  transition-duration: 80ms;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+/* ---- Primary (Gold) ---- */
+.btn-primary {
+  border-color: rgba(255, 215, 0, 0.4);
+  color: var(--accent-gold);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(255, 215, 0, 0.04) 100%);
+}
+
+.btn-primary:hover {
+  border-color: rgba(255, 215, 0, 0.65);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 215, 0, 0.08) 100%);
+  box-shadow: var(--glow-gold), 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:active {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.25) 0%, rgba(255, 215, 0, 0.1) 100%);
+}
+
+/* ---- Secondary ---- */
+.btn-secondary {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ---- Danger (Red) ---- */
+.btn-danger {
+  border-color: rgba(255, 45, 85, 0.4);
+  color: var(--accent-red);
+  background: linear-gradient(135deg, rgba(255, 45, 85, 0.12) 0%, rgba(255, 45, 85, 0.04) 100%);
+}
+
+.btn-danger:hover {
+  border-color: rgba(255, 45, 85, 0.65);
+  background: linear-gradient(135deg, rgba(255, 45, 85, 0.2) 0%, rgba(255, 45, 85, 0.08) 100%);
+  box-shadow: var(--glow-red), 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Success (Green) ---- */
+.btn-success {
+  border-color: rgba(0, 255, 136, 0.4);
+  color: var(--accent-green);
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.12) 0%, rgba(0, 255, 136, 0.04) 100%);
+}
+
+.btn-success:hover {
+  border-color: rgba(0, 255, 136, 0.65);
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.2) 0%, rgba(0, 255, 136, 0.08) 100%);
+  box-shadow: var(--glow-green), 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Large ---- */
+.btn-large {
+  padding: 18px 44px;
+  font-size: var(--font-size-lg);
+  border-radius: var(--border-radius-lg);
+  letter-spacing: 0.08em;
+}
+
+/* ---- Small ---- */
+.btn-small {
+  padding: 8px 18px;
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+/* ---- Icon Button ---- */
+.btn-icon {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-lg);
+  flex-shrink: 0;
+}
+
+.btn-icon.btn-small {
+  width: 36px;
+  height: 36px;
+  font-size: var(--font-size-md);
+}
+
+.btn-icon.btn-large {
+  width: 60px;
+  height: 60px;
+  font-size: var(--font-size-xl);
+}
+
+/* ---- Button Group ---- */
+.btn-group {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.btn-group.vertical {
+  flex-direction: column;
+}
+
+.btn-group.stretch .btn {
+  flex: 1;
+}
+
+/* ---- Selected / Active State ---- */
+.btn-selected,
+.btn.active {
+  border-color: rgba(255, 215, 0, 0.6);
+  color: var(--accent-gold);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.18) 0%, rgba(255, 215, 0, 0.06) 100%);
+  box-shadow: var(--glow-gold);
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.btn-selected:hover,
+.btn.active:hover {
+  border-color: rgba(255, 215, 0, 0.8);
+  box-shadow: var(--glow-gold-strong);
+}
+
+/* ---- Full Width ---- */
+.btn-block {
+  width: 100%;
+}
+
+/* ---- Ripple Effect Container ---- */
+.btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  animation: ripple 0.6s ease-out forwards;
+  pointer-events: none;
+}
